@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker />
       <created>2026-12-04 15:22:26.960988+00:00</created>
-      <updated>2026-12-04 16:57:30.271883+00:00</updated>
+      <updated>2026-12-04 17:39:49.152721+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -102,9 +102,9 @@ phu</values>
         </label>
       </labels>
     </task>
-    <dumped>2026-12-04 17:01:15.606459+00:00</dumped>
+    <dumped>2026-12-04 17:41:08.221885+00:00</dumped>
   </meta>
-  <track id="15" label="road_curb" source="file">
+  <track id="16" label="road_curb" source="file">
     <polyline frame="14" keyframe="1" outside="0" occluded="0" points="180.00,349.00;207.71,349.00;263.14,351.00;290.86,351.00;318.57,351.00;346.29,350.00;374.00,350.00" z_order="0">
     </polyline>
     <polyline frame="15" keyframe="1" outside="0" occluded="0" points="162.00,348.50;193.71,349.00;257.14,351.00;288.86,351.00;320.57,351.00;352.29,351.00;384.00,350.50" z_order="0">
@@ -118,7 +118,7 @@ phu</values>
     <polyline frame="19" keyframe="1" outside="0" occluded="0" points="165.00,343.00;207.57,345.00;250.14,347.00;292.71,349.00;335.29,350.00;377.86,351.00;420.43,350.00;463.00,350.00" z_order="0">
     </polyline>
   </track>
-  <track id="16" label="road_curb" source="manual">
+  <track id="17" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="1.13,549.23;118.35,518.92;281.90,472.60;372.82,435.44;385.40,413.13;377.39,396.55;343.08,384.54;260.74,377.11" z_order="0">
     </polyline>
     <polyline frame="1" keyframe="0" outside="0" occluded="0" points="0.75,561.15;119.47,526.85;282.77,476.80;369.75,435.89;380.10,413.79;379.20,408.72;373.86,397.67;343.08,384.54;253.03,377.11" z_order="0">
@@ -160,7 +160,7 @@ phu</values>
     <polyline frame="19" keyframe="1" outside="0" occluded="0" points="325.60,720.00;342.20,677.20;368.00,587.20;383.70,503.30;378.50,455.30;358.50,428.00;274.00,388.10;126.60,364.30" z_order="0">
     </polyline>
   </track>
-  <track id="17" label="traffic_sign" source="manual">
+  <track id="18" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="107.51" ytl="314.29" xbr="119.30" ybr="324.63" z_order="0">
       <attribute name="group">chua_ro</attribute>
     </box>
@@ -222,7 +222,7 @@ phu</values>
       <attribute name="group">chua_ro</attribute>
     </box>
   </track>
-  <track id="18" label="traffic_sign" source="manual">
+  <track id="19" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="107.37" ytl="324.86" xbr="119.20" ybr="334.40" z_order="0">
       <attribute name="group">chua_ro</attribute>
     </box>
@@ -284,7 +284,7 @@ phu</values>
       <attribute name="group">chua_ro</attribute>
     </box>
   </track>
-  <track id="19" label="drivable" source="manual">
+  <track id="20" label="drivable" source="manual">
     <polygon frame="0" keyframe="1" outside="0" occluded="0" points="0.00,561.55;270.35,482.04;379.97,434.71;390.26,396.70;350.61,383.40;258.69,374.48;309.17,370.64;630.90,373.38;918.87,383.94;1208.49,381.34;1280.00,383.65;1280.00,720.00;-0.00,720.00" z_order="0">
     </polygon>
     <polygon frame="1" keyframe="0" outside="0" occluded="0" points="0.00,572.13;270.97,485.77;379.73,434.70;382.43,397.75;350.61,383.40;258.69,374.48;309.17,370.64;630.90,373.38;918.87,383.94;1208.75,384.51;1280.00,386.83;1280.00,720.00;-0.00,720.00" z_order="0">
@@ -326,7 +326,7 @@ phu</values>
     <polygon frame="19" keyframe="1" outside="0" occluded="0" points="339.60,693.40;381.80,580.40;397.20,484.20;361.00,421.70;320.50,402.70;132.40,362.50;86.50,344.90;630.90,373.38;918.90,404.40;1212.10,430.10;1280.00,435.50;1280.00,720.00;330.70,720.00" z_order="0">
     </polygon>
   </track>
-  <track id="20" label="road_curb" source="manual">
+  <track id="21" label="road_curb" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="1" points="1280.00,382.04;1115.95,383.87;837.57,379.62;315.23,368.35" z_order="0">
     </polyline>
     <polyline frame="1" keyframe="0" outside="0" occluded="1" points="1280.00,385.21;1115.96,386.04;833.01,380.80;326.54,367.36" z_order="0">
