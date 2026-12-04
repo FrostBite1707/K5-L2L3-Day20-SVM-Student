@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker />
       <created>2026-12-04 14:31:12.370450+00:00</created>
-      <updated>2026-12-04 16:47:03.553648+00:00</updated>
+      <updated>2026-12-04 17:43:33.443331+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -102,7 +102,7 @@ phu</values>
         </label>
       </labels>
     </task>
-    <dumped>2026-12-04 17:05:48.681483+00:00</dumped>
+    <dumped>2026-12-04 17:44:52.313886+00:00</dumped>
   </meta>
   <track id="13" label="lane" source="manual">
     <polyline frame="0" keyframe="1" outside="0" occluded="0" points="151.16,451.80;373.17,403.27;451.62,387.29;548.33,372.53" z_order="0">
