@@ -1,0 +1,2 @@
+sample_id,clip_id,frame,track_id,label,qc_code,severity,description,reviewer,status
+1,c03,f05,12,lane,QCV-21,chinh,"Doi ID sau khi bi xe may che",,open
