@@ -1,4 +1,6 @@
 data/raw/
+prelabel.zip
+.ipynb_checkpoints/
 .venv/
 *.mp4
 *.mov

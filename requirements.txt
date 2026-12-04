@@ -3,3 +3,10 @@ pillow>=10.0.0
 
 # Optional: download Creative Commons videos from YouTube in Task 0
 yt-dlp>=2024.1.0
+
+# Create / export CVAT tasks (create_cvat_tasks.py)
+cvat-sdk>=2.30
+
+# SAM3 -> CVAT XML conversion (sam3_to_cvat.py, used by notebooks/prelabel_sam3.ipynb)
+numpy
+opencv-python-headless

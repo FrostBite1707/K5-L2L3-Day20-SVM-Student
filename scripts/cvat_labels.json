@@ -1,0 +1,63 @@
+[
+  {
+    "name": "lane",
+    "type": "polyline",
+    "color": "#ffd400",
+    "attributes": [
+      {
+        "name": "type",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "chua_ro",
+        "values": ["chua_ro", "lien", "dut", "lien_doi", "dut_doi", "lien_dut"]
+      },
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "chua_ro",
+        "values": ["chua_ro", "trang", "vang"]
+      }
+    ]
+  },
+  {
+    "name": "road_curb",
+    "type": "polyline",
+    "color": "#ff6a00",
+    "attributes": []
+  },
+  {
+    "name": "drivable",
+    "type": "polygon",
+    "color": "#33ddff",
+    "attributes": []
+  },
+  {
+    "name": "traffic_light",
+    "type": "rectangle",
+    "color": "#ff0040",
+    "attributes": [
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "chua_ro",
+        "values": ["chua_ro", "do", "vang", "xanh", "tat"]
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "type": "rectangle",
+    "color": "#3d5afe",
+    "attributes": [
+      {
+        "name": "group",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "chua_ro",
+        "values": ["chua_ro", "cam", "nguy_hiem", "hieu_lenh", "chi_dan", "phu"]
+      }
+    ]
+  }
+]
