@@ -10,7 +10,7 @@
       <overlap>0</overlap>
       <bugtracker />
       <created>2026-12-04 15:22:26.960988+00:00</created>
-      <updated>2026-12-04 17:39:49.152721+00:00</updated>
+      <updated>2026-12-04 16:57:30.271883+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
@@ -102,7 +102,7 @@ phu</values>
         </label>
       </labels>
     </task>
-    <dumped>2026-12-04 17:41:08.221885+00:00</dumped>
+    <dumped>2026-12-04 17:01:15.606459+00:00</dumped>
   </meta>
   <track id="0" label="drivable" source="manual">
     <polygon frame="0" keyframe="1" outside="0" occluded="0" points="278.13,497.88;552.82,367.69;664.42,323.34;931.96,331.92;1162.31,371.98;1280.00,408.19;1280.00,489.66;803.20,493.59" z_order="0">
