@@ -1,0 +1,5 @@
+# Core image processing (used by make_clips.py, check_dataset.py, cvat_utils.py)
+pillow>=10.0.0
+
+# Optional: download Creative Commons videos from YouTube in Task 0
+yt-dlp>=2024.1.0
