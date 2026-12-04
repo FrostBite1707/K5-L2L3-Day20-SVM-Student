@@ -5,7 +5,7 @@
     {"key": "ann1", "name": "Hiếu", "role": "annotator", "clips": ["c06", "c08", "c01", "c02"]},
     {"key": "ann2", "name": "Phi", "role": "annotator", "clips": ["c06", "c08", "c03", "c04"]},
     {"key": "ann3", "name": "Tường", "role": "annotator", "clips": ["c06", "c08", "c05", "c07"]},
-    {"key": "reviewer", "name": "Bình", "role": "reviewer", "clips": ["c09"]},
-    {"key": "guideline_owner", "name": "Diệu", "role": "guideline_owner", "clips": ["c10"]}
+    {"key": "ann4", "name": "Bình", "role": "annotator", "clips": ["c06", "c08", "c09"]},
+    {"key": "ann5", "name": "Diệu", "role": "annotator", "clips": ["c06", "c08", "c10"]}
   ]
 }
