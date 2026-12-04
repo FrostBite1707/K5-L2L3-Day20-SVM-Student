@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -85,6 +86,13 @@ def main() -> int:
     parser.add_argument("--contact-sheet", default="contact_sheet.jpg", help="Output contact sheet image path")
     parser.add_argument("--sheet-only", action="store_true", help="Skip ffmpeg and only rebuild contact sheet")
     args = parser.parse_args()
+
+    if not args.sheet_only and shutil.which("ffmpeg") is None:
+        print(
+            "[ERROR] 'ffmpeg' not found in PATH. Install ffmpeg (winget/choco on Windows, brew on macOS) and reopen your terminal.",
+            file=sys.stderr,
+        )
+        return 1
 
     sources_path = Path(args.sources)
     if not sources_path.is_file():
