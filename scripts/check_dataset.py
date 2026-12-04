@@ -128,8 +128,8 @@ def check_frames(rows: list[dict], frames_dir: Path, expected_width: int = 1280)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check dataset against QCD-25 and QCD-27.")
-    parser.add_argument("--sources", default="sources.csv", help="Path to sources.csv")
-    parser.add_argument("--frames-dir", default="frames", help="Path to frames directory")
+    parser.add_argument("--sources", default="data/sources.csv", help="Path to sources.csv")
+    parser.add_argument("--frames-dir", default="data/frames", help="Path to frames directory")
     parser.add_argument("--width", type=int, default=1280, help="Expected frame width in pixels")
     args = parser.parse_args()
 

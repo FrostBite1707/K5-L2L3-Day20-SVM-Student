@@ -1,4 +1,5 @@
-raw/
+data/raw/
+.venv/
 *.mp4
 *.mov
 *.avi

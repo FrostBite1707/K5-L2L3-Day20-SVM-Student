@@ -79,11 +79,11 @@ def build_contact_sheet(frames_dir: Path, clip_ids: list[str], output_path: Path
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract 20-frame clips from sources.csv and build contact sheet.")
-    parser.add_argument("--sources", default="sources.csv", help="Path to sources.csv")
-    parser.add_argument("--raw-dir", default="raw", help="Directory containing raw video files")
-    parser.add_argument("--frames-dir", default="frames", help="Output directory for extracted frames")
+    parser.add_argument("--sources", default="data/sources.csv", help="Path to sources.csv")
+    parser.add_argument("--raw-dir", default="data/raw", help="Directory containing raw video files")
+    parser.add_argument("--frames-dir", default="data/frames", help="Output directory for extracted frames")
     parser.add_argument("--team", default="teamA", help="Team prefix for frame filenames")
-    parser.add_argument("--contact-sheet", default="contact_sheet.jpg", help="Output contact sheet image path")
+    parser.add_argument("--contact-sheet", default="data/contact_sheet.jpg", help="Output contact sheet image path")
     parser.add_argument("--sheet-only", action="store_true", help="Skip ffmpeg and only rebuild contact sheet")
     args = parser.parse_args()
 

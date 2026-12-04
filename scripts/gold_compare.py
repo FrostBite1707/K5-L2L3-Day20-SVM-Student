@@ -44,7 +44,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Compare annotators vs team-gold and suggest Release/Hold/Rework.")
     parser.add_argument("--gold", required=True, help="Path to team-gold CVAT XML")
     parser.add_argument("--annotators", nargs="+", required=True, help="Paths to annotator CVAT XMLs")
-    parser.add_argument("--qc-sheet", default="qc2_sheet.csv", help="Path to qc2_sheet.csv")
+    parser.add_argument("--qc-sheet", default="qc/qc2_sheet.csv", help="Path to qc2_sheet.csv")
     parser.add_argument("--pending-cr", type=int, default=0, help="Number of edge cases/CRs still awaiting coach approval")
     args = parser.parse_args()
 
