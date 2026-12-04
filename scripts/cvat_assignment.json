@@ -2,10 +2,10 @@
   "team": "NewHorizon",
   "overlap_clips": ["c06", "c08"],
   "members": [
-    {"key": "ann1", "name": "Hiếu", "role": "annotator", "clips": ["c06", "c08", "c01", "c02"]},
-    {"key": "ann2", "name": "Phi", "role": "annotator", "clips": ["c06", "c08", "c03", "c04"]},
-    {"key": "ann3", "name": "Tường", "role": "annotator", "clips": ["c06", "c08", "c05", "c07"]},
-    {"key": "ann4", "name": "Bình", "role": "annotator", "clips": ["c06", "c08", "c09"]},
-    {"key": "ann5", "name": "Diệu", "role": "annotator", "clips": ["c06", "c08", "c10"]}
+    {"key": "Hieu", "name": "Hiếu", "role": "annotator", "clips": ["c06", "c08", "c01", "c02"]},
+    {"key": "Phi", "name": "Phi", "role": "annotator", "clips": ["c06", "c08", "c03", "c04"]},
+    {"key": "Tuong", "name": "Tường", "role": "annotator", "clips": ["c06", "c08", "c05", "c07"]},
+    {"key": "Binh", "name": "Bình", "role": "annotator", "clips": ["c06", "c08", "c09"]},
+    {"key": "Dieu", "name": "Diệu", "role": "annotator", "clips": ["c06", "c08", "c10"]}
   ]
 }

@@ -1,4 +1,4 @@
-case_id,clip_id,frame,description,ann1_label,ann2_label,ann3_label,ann4_label,ann5_label,disagreement_type,cr_id,resolution
+case_id,clip_id,frame,description,Hieu_label,Phi_label,Tuong_label,Binh_label,Dieu_label,disagreement_type,cr_id,resolution
 EC-01,c04,f001-f020,"Den o cot ben phai: bong tron do va mui ten xanh cung sang; color lay theo bong nao?",,,,,,,,"v0: lay mau bong tron (do); cho Task 5"
 EC-02,c10,f001-f020,"Bang dem nguoc so do (20) nam giua cac hop den tren can vuon; co tinh la traffic_light hay nam trong khung den?",,,,,,,,"v0: khong gan, khong tinh vao khung den"
 EC-03,c10,f010,"Dai phan cach son soc do trang ben trai va coc giao thong ben phai; road_curb hay vung khong gan?",,,,,,,,"v0: dai phan cach la road_curb (ve chan); coc giao thong khong gan"

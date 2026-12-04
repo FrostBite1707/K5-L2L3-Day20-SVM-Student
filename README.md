@@ -168,7 +168,7 @@ Lỗi hay gặp:
 **2.2. Đánh giá pre-label** (`prelabel_acceptance.py`) — chọn 1 clip riêng có giao lộ (gợi ý `c04` của Phi).
 Người đó tạo task (Task 3.1), sửa 10 track đầu theo guideline, export (Task 3.3), rồi so file pre-label với file đã sửa:
 ```powershell
-python scripts/prelabel_acceptance.py data/prelabel/c04.xml data/cvat_export/NewHorizon_c04_ann2.xml --max-tracks 10
+python scripts/prelabel_acceptance.py data/prelabel/c04.xml data/cvat_export/NewHorizon_c04_Phi.xml --max-tracks 10
 ```
 Ra số track `Accept (giu)` / `Edit (sua)` / `Delete (xoa)`, `Missed obs` (bỏ sót) và `ID switches` → ghi vào
 `qc/prelabel_report.md` cùng 3 chỗ model bỏ sót (đưa thêm vào `qc/edge_cases.csv`).
@@ -187,16 +187,20 @@ Lỗi hay gặp:
 Phân công cố định trong `scripts/cvat_assignment.json`. Cả 5 người đều gán nhãn; ai cũng làm 2 overlap clip
 (`c06`, `c08`) **trước** và **không trao đổi** với nhau, sau đó mới làm clip riêng:
 
-| Gõ tên | Mã | Task CVAT | Frame |
-|---|---|---|---|
-| `hieu` | ann1 | c06, c08 (overlap) + c01, c02 | 80 |
-| `phi` | ann2 | c06, c08 (overlap) + c03, c04 | 80 |
-| `tuong` | ann3 | c06, c08 (overlap) + c05, c07 | 80 |
-| `binh` | ann4 | c06, c08 (overlap) + c09 | 60 |
-| `dieu` | ann5 | c06, c08 (overlap) + c10 | 60 |
+| Gõ tên | Task CVAT (job 1, 2, …) | Frame |
+|---|---|---|
+| `hieu` | `NewHorizon_Hieu`: c06, c08 (overlap) + c01, c02 | 80 |
+| `phi` | `NewHorizon_Phi`: c06, c08 (overlap) + c03, c04 | 80 |
+| `tuong` | `NewHorizon_Tuong`: c06, c08 (overlap) + c05, c07 | 80 |
+| `binh` | `NewHorizon_Binh`: c06, c08 (overlap) + c09 | 60 |
+| `dieu` | `NewHorizon_Dieu`: c06, c08 (overlap) + c10 | 60 |
 
-**3.1. Tạo task trên CVAT của mình** (`create_cvat_tasks.py`). Task được tạo trong **workspace cá nhân** trên
-https://app.cvat.ai, tên `NewHorizon_<clip>_<mã>` (ví dụ `NewHorizon_c06_ann1`), nạp sẵn `data/prelabel/<clip>.xml`.
+**3.1. Tạo task trên CVAT của mình** (`create_cvat_tasks.py`). Gói Free của CVAT Online chỉ cho **tối đa 3 task
+mỗi tài khoản**, nên mỗi người chỉ có **1 task** `NewHorizon_<Tên>` (ví dụ `NewHorizon_Hieu`) trong **workspace cá
+nhân** trên https://app.cvat.ai, gồm tất cả clip của mình theo thứ tự trong bảng, **mỗi clip là 1 job** (job 1 = c06,
+job 2 = c08, …), đã nạp sẵn pre-label `data/prelabel/<clip>.xml` của từng clip.
+0. Vào https://app.cvat.ai/tasks xem tài khoản còn chỗ không: cần ít nhất **1 chỗ trống** (Reviewer chốt team-gold
+   ở Task 6 cần thêm **2 chỗ**). Task cũ không dùng nữa thì *Actions → Backup Task* (nếu muốn giữ) rồi *Actions → Delete*.
 1. Đăng ký/đăng nhập https://app.cvat.ai. Vào *avatar (góc phải) → Profile → Security → Personal access tokens →
    Create*, copy token (chỉ hiện một lần).
 2. Xem trước (không cần token), rồi tạo thật:
@@ -208,27 +212,32 @@ https://app.cvat.ai, tên `NewHorizon_<clip>_<mã>` (ví dụ `NewHorizon_c06_an
    Script hỏi token (dán vào, không hiện trên màn hình, không lưu lại). Muốn khỏi dán mỗi lần thì đặt trước trong
    cửa sổ PowerShell đó: `$env:CVAT_TOKEN = "<token>"`.
 
-Kết quả đúng: mỗi task một dòng `[OK] NewHorizon_c06_ann1 (20 frame, da nap pre-label): https://app.cvat.ai/tasks/...`.
-Chạy lại bao nhiêu lần, trên máy nào cũng ra đúng các task đó: task đã có thì `[SKIP]`, không tạo trùng; task trống
+Kết quả đúng: `[OK] NewHorizon_Hieu (80 frame, da nap pre-label): https://app.cvat.ai/tasks/...` và link từng job
+(`Job 1 = c06: https://app.cvat.ai/tasks/.../jobs/...`). Chạy lại bao nhiêu lần, trên máy nào cũng ra đúng task đó:
+task đã có thì `[SKIP]` (in lại link các job), không tạo trùng; task trống
 (lần trước bị ngắt) được nạp bổ sung pre-label.
 
 Lỗi hay gặp:
 - `[ERROR] Khong tim thay thanh vien 'xxx'` → gõ sai tên; dùng đúng một trong `hieu, phi, tuong, binh, dieu`.
 - `[ERROR] Thieu access token` → chạy trong cửa sổ không nhập được (ví dụ IDE chạy nền); đặt `$env:CVAT_TOKEN` rồi chạy lại.
 - `401 Unauthorized` / `Invalid token` → token sai, hết hạn hoặc copy thiếu ký tự; tạo token mới.
-- `[WARN] ... chua co data/prelabel/cXX.xml, tao task trong` → chưa `git pull` sau Task 2, hoặc pre-label chưa được
-  push. Không sao: `git pull` rồi chạy lại lệnh, task trống sẽ được nạp pre-label.
+- `[WARN] Chua co pre-label cho: cXX` → chưa `git pull` sau Task 2, hoặc pre-label chưa được push; nên dừng lại,
+  `git pull`, xoá task vừa tạo rồi chạy lại (nếu mọi clip đều thiếu thì chỉ cần chạy lại, task trống sẽ được nạp).
 - `[WARN] ... da ton tai nhung co N frame` → task cũ tạo sai; xoá task đó trên CVAT (*Actions → Delete*) rồi chạy lại.
 - Lỗi khi nạp pre-label kiểu `label ... not found` / `attribute ... not found` → `cvat_labels.json` đã đổi sau khi
   chạy pre-label; chạy lại notebook với nhãn mới, hoặc xoá task và tạo lại.
-- `You have reached the limit of tasks` / `402` → gói miễn phí giới hạn số task; xoá task thử nghiệm cũ.
-- `ConnectionError` / `timed out` → mạng chậm khi upload 20 ảnh; chạy lại lệnh (task đã tạo xong sẽ được bỏ qua).
+- `[ERROR] Tai khoan CVAT mien phi da dung het so task` (CVAT trả `403 ... maximum number of tasks`) → tài khoản đã
+  có 3 task. Script liệt kê các task đang có kèm link; xoá task không dùng (Backup trước nếu cần) rồi chạy lại.
+- `[WARN] Ban con task kieu cu (moi clip 1 task)` → task dạng `NewHorizon_c06_Phi` tạo bằng bản script cũ; xoá đi để
+  lấy chỗ, nhãn sẽ làm trong task mới `NewHorizon_<Tên>`.
+- `ConnectionError` / `timed out` → mạng chậm khi upload 60–80 ảnh; chạy lại lệnh (task đã tạo xong sẽ được bỏ qua).
 
-**3.2. Gán nhãn trên CVAT** — mở link task, *Job #…*. Sửa ở **keyframe**, để CVAT nội suy frame giữa; vật còn trong
+**3.2. Gán nhãn trên CVAT** — mở link từng job (job 1 = c06, job 2 = c08 làm trước). Mỗi job là đúng 1 clip;
+không kéo track sang job khác. Sửa ở **keyframe**, để CVAT nội suy frame giữa; vật còn trong
 cảnh thì giữ nguyên ID; đèn đổi màu thì đổi thuộc tính `color` đúng frame đổi. Bấm **Save** (Ctrl+S) thường xuyên.
 
-**3.3. Export nhãn về repo** — tải *CVAT for video 1.1* của tất cả task của mình về
-`data/cvat_export/NewHorizon_<clip>_<mã>.xml`:
+**3.3. Export nhãn về repo** — tải *CVAT for video 1.1* của task rồi **tự tách theo clip** thành
+`data/cvat_export/NewHorizon_<clip>_<Tên>.xml` (frame đánh số lại 0–19, giống file của các script QC):
 ```powershell
 python scripts/create_cvat_tasks.py hieu --export
 git add data/cvat_export
@@ -238,14 +247,14 @@ git push
 ```
 
 Lỗi hay gặp:
-- `[SKIP] ...: chua co task tren CVAT` → task chưa tạo hoặc đã đổi tên trên CVAT; không đổi tên task.
+- `[ERROR] Chua co task NewHorizon_<Tên> tren CVAT` → task chưa tạo hoặc đã đổi tên trên CVAT; không đổi tên task.
 - File export rỗng / thiếu nhãn vừa sửa → chưa bấm *Save* trên CVAT trước khi export.
-- Export bằng giao diện CVAT thì nhớ chọn **CVAT for video 1.1** (không phải *CVAT for images*), giải nén lấy
-  `annotations.xml` và đổi tên thành `NewHorizon_<clip>_<mã>.xml`.
+- Luôn export bằng lệnh `--export`: export bằng giao diện CVAT sẽ ra **một** file cho cả task (frame 0–79), các
+  script QC không đọc đúng được.
 
 **3.4. Tự kiểm track video QCV-21…24** (`check_tracks.py`) — chạy cho từng file của mình trước khi nộp:
 ```powershell
-python scripts/check_tracks.py data/cvat_export/NewHorizon_c06_ann1.xml
+python scripts/check_tracks.py data/cvat_export/NewHorizon_c06_Hieu.xml
 ```
 Ra số `Flicker` (QCV-22: thuộc tính nhảy qua lại), `Jitter` (QCV-23: hình nhảy > 10 px giữa 2 frame), `Frame gaps`
 (QCV-21/24: track đứt đoạn). Mở lại CVAT sửa các track bị liệt kê rồi export lại.
@@ -263,10 +272,10 @@ Cần đủ 5 file của overlap clip trong `data/cvat_export/` (mọi người 
 Chạy cho từng overlap clip (`iaa_video.py` so từng cặp, 5 người = 10 cặp):
 ```powershell
 git pull
-python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c06_ann*.xml).FullName
-python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c08_ann*.xml).FullName
+python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c06_*.xml -Exclude *_gold.xml).FullName
+python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c08_*.xml -Exclude *_gold.xml).FullName
 ```
-(macOS / Linux: `python3 scripts/iaa_video.py data/cvat_export/NewHorizon_c06_ann*.xml`.)
+(macOS / Linux: `python3 scripts/iaa_video.py $(ls data/cvat_export/NewHorizon_c06_*.xml | grep -v _gold)`.)
 
 Ghi F1 theo lớp, độ lệch vạch (đạt ≤ 5 px), kappa (≥ 0,8 tốt; < 0,6 phải sửa quy tắc), ID switch, flicker vào
 `qc/iaa_report.md` (phần v0) và tab *Bảng đồng thuận* của lớp; chọn 3 chỗ thấp nhất cho Task 5.
@@ -274,7 +283,7 @@ Ghi F1 theo lớp, độ lệch vạch (đạt ≤ 5 px), kappa (≥ 0,8 tốt; 
 **Giữ bản v0** trước khi sửa ở Round 2 (vì export lại sẽ ghi đè cùng tên file):
 ```powershell
 New-Item -ItemType Directory -Force data/cvat_export/v0
-Copy-Item data/cvat_export/NewHorizon_c0[68]_ann*.xml data/cvat_export/v0/
+Copy-Item data/cvat_export/NewHorizon_c0[68]_*.xml data/cvat_export/v0/ -Exclude *_gold.xml
 git add data/cvat_export/v0; git commit -m "Keep IAA v0 exports"; git push
 ```
 
@@ -307,23 +316,24 @@ Lỗi hay gặp:
 CVAT cũ** của mình, rồi export và đo lại đồng thuận v1 (đã giữ bản v0 ở Task 4):
 ```powershell
 python scripts/create_cvat_tasks.py hieu --export
-python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c06_ann*.xml).FullName
-python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c08_ann*.xml).FullName
+python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c06_*.xml -Exclude *_gold.xml).FullName
+python scripts/iaa_video.py (Get-ChildItem data/cvat_export/NewHorizon_c08_*.xml -Exclude *_gold.xml).FullName
 ```
 Ghi v0 → v1 vào `qc/iaa_report.md`.
 
-**6.2. Chốt team-gold** (Reviewer, làm trên giao diện CVAT cho từng overlap clip):
+**6.2. Chốt team-gold** (Reviewer, làm trên giao diện CVAT cho từng overlap clip; tài khoản cần 2 chỗ trống,
+xem 3.1 bước 0):
 1. *Tasks → + → Create a new task*, tên `NewHorizon_c06_gold`; ở mục *Labels* chọn tab *Raw*, dán nội dung
    `scripts/cvat_labels.json`, bấm *Done*; *Select files* chọn 20 ảnh `data/frames/c06`; *Submit & Open*.
-2. *Actions → Upload annotations*, định dạng **CVAT 1.1**, chọn bản tốt nhất (ví dụ `data/cvat_export/NewHorizon_c06_ann1.xml`).
+2. *Actions → Upload annotations*, định dạng **CVAT 1.1**, chọn bản tốt nhất (ví dụ `data/cvat_export/NewHorizon_c06_Hieu.xml`).
 3. Sửa theo kết luận của nhóm, *Save*, rồi *Actions → Export task dataset → CVAT for video 1.1*; giải nén,
    đổi `annotations.xml` thành `data/cvat_export/NewHorizon_c06_gold.xml`. Làm tương tự cho `c08`.
 
 **6.3. Kiểm tra mẫu và gợi ý quyết định** (`gold_compare.py`) — điền ít nhất 60 nhãn kiểm từ các clip riêng vào
 `qc/qc2_sheet.csv` (`severity`: `nang` / `chinh` / `nhe`), rồi so bản của từng người với team-gold:
 ```powershell
-python scripts/gold_compare.py --gold data/cvat_export/NewHorizon_c06_gold.xml --annotators (Get-ChildItem data/cvat_export/NewHorizon_c06_ann*.xml).FullName --qc-sheet qc/qc2_sheet.csv --pending-cr 0
-python scripts/gold_compare.py --gold data/cvat_export/NewHorizon_c08_gold.xml --annotators (Get-ChildItem data/cvat_export/NewHorizon_c08_ann*.xml).FullName --qc-sheet qc/qc2_sheet.csv --pending-cr 0
+python scripts/gold_compare.py --gold data/cvat_export/NewHorizon_c06_gold.xml --annotators (Get-ChildItem data/cvat_export/NewHorizon_c06_*.xml -Exclude *_gold.xml).FullName --qc-sheet qc/qc2_sheet.csv --pending-cr 0
+python scripts/gold_compare.py --gold data/cvat_export/NewHorizon_c08_gold.xml --annotators (Get-ChildItem data/cvat_export/NewHorizon_c08_*.xml -Exclude *_gold.xml).FullName --qc-sheet qc/qc2_sheet.csv --pending-cr 0
 ```
 `--pending-cr` = số form còn chờ coach duyệt (Need info / chưa trả lời). Kiểm lại dữ liệu lần cuối:
 ```powershell
@@ -336,7 +346,7 @@ Lỗi hay gặp / cách đọc:
 - Có dòng `severity` = `nang` → gợi ý `Rework` (hoặc `Hold` nếu chỉ là lỗi nguồn QCD-25); lỗi `chinh` > 5% → `Rework`.
 - `the following arguments are required: --gold` → thiếu `--gold`; kiểm tra đã có file `..._gold.xml` chưa.
 - `FileNotFoundError` → sai tên file gold; xem bằng `ls data/cvat_export`.
-- Chạy `gold_compare` nhầm file v0 (trong `data/cvat_export/v0/`) → mẫu `NewHorizon_c06_ann*.xml` ở thư mục gốc
+- Chạy `gold_compare` nhầm file v0 (trong `data/cvat_export/v0/`) → mẫu `NewHorizon_c06_*.xml` ở thư mục gốc
   `data/cvat_export` chỉ lấy bản mới nhất (v1), không lấy thư mục `v0`.
 
 ---
