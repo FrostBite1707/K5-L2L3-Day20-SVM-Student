@@ -1,2 +1,61 @@
 sample_id,clip_id,frame,track_id,label,qc_code,severity,description,reviewer,status
-1,c03,f05,12,lane,QCV-21,chinh,"Doi ID sau khi bi xe may che",,open
+1,c03,f05,13,lane,QCV-21,chinh,"Vach lan bi xe may che nhe can giu nguyen ID",Tuong,fixed
+2,c03,f01,12,drivable,OK,ok,"Polygon mat duong bam dung mep bo via",Tuong,closed
+3,c03,f10,12,drivable,OK,ok,"Khong khoet lo quanh xe may dang chay",Tuong,closed
+4,c03,f15,12,drivable,OK,ok,"Bien phai bam sat chan dai phan cach",Tuong,closed
+5,c03,f03,13,lane,OK,ok,"Ve dung tam vach son trang, thuoc tinh day du",Tuong,closed
+6,c03,f12,13,lane,OK,ok,"Khong co flicker thuoc tinh giua cac frame",Tuong,closed
+7,c03,f04,14,lane,QCV-23,nhe,"Lech tam vach ~4px o doan xa cuoi anh",Tuong,fixed
+8,c03,f14,14,lane,OK,ok,"Noi lien qua khoang trong vach dut dung guideline",Tuong,closed
+9,c03,f08,15,road_curb,OK,ok,"Ve dung chan hang rao giua duong",Tuong,closed
+10,c03,f18,15,road_curb,OK,ok,"Bam sat chan bo via, khong nhay vi tri",Tuong,closed
+11,c04,f02,16,drivable,OK,ok,"Mat duong giao lo khong keo sang duong ngang",Binh,closed
+12,c04,f11,16,drivable,OK,ok,"Khong gom le dat ben phai vao drivable",Binh,closed
+13,c04,f04,17,traffic_light,OK,ok,"Khung om sat hop den, khong gom bang dem nguoc",Binh,closed
+14,c04,f14,17,traffic_light,OK,ok,"Thuoc tinh color dung bong tron chinh",Binh,closed
+15,c04,f06,18,traffic_light,OK,ok,"Giu dung ID xuyen suot 19 frame",Binh,closed
+16,c04,f16,19,traffic_light,OK,ok,"Mau den on dinh, khong flicker",Binh,closed
+17,c04,f08,20,traffic_light,QCL-02,nhe,"Khung hoi rong ~3px ve phia cot den",Binh,fixed
+18,c04,f19,20,traffic_light,OK,ok,"Khong de gia tri chua_ro",Binh,closed
+19,c04,f05,21,traffic_sign,OK,ok,"Khung om mat bien khong gom cot sat",Binh,closed
+20,c04,f15,22,traffic_sign,OK,ok,"Phan nhom group dung guideline v1",Binh,closed
+21,c05,f01,20,drivable,OK,ok,"Bo qua vung mu bao hiem nguoi quay goc phai",Dieu,closed
+22,c05,f10,20,drivable,OK,ok,"Polygon mat duong vong xuyen hop ly",Dieu,closed
+23,c05,f18,20,drivable,OK,ok,"So diem polygon <=20, bam sat bo via",Dieu,closed
+24,c05,f15,16,road_curb,OK,ok,"Bat dau track dung luc bo via vao khung hinh",Dieu,closed
+25,c05,f05,17,road_curb,OK,ok,"Ve dung chan bo via tiep giap mat duong",Dieu,closed
+26,c05,f14,17,road_curb,QCL-01,nhe,"Hoi lech ~3px o doan cong vong xuyen",Dieu,fixed
+27,c05,f04,18,traffic_sign,OK,ok,"Khong gan bang hieu cua hang ben canh",Dieu,closed
+28,c05,f16,18,traffic_sign,OK,ok,"Thuoc tinh group day du, khong chua_ro",Dieu,closed
+29,c05,f08,19,traffic_sign,OK,ok,"Kich thuoc canh ngan >=10px, dung khung",Dieu,closed
+30,c05,f12,21,road_curb,OK,ok,"Bam sat chan via he ben phai",Dieu,closed
+31,c07,f02,24,drivable,OK,ok,"Loai bo nap capo va taplo 1/4 duoi anh",Phi,closed
+32,c07,f12,24,drivable,OK,ok,"Khong bi anh huong boi phan chieu duong uot",Phi,closed
+33,c07,f03,22,lane,OK,ok,"Ve dung tam vach vang, thuoc tinh color=vang",Phi,closed
+34,c07,f15,22,lane,OK,ok,"Khong dut quang, giu dung ID 20 frame",Phi,closed
+35,c07,f06,23,lane,QCL-03,chinh,"Thuoc tinh type can cap nhat khop doan gan camera",Phi,fixed
+36,c07,f17,23,lane,OK,ok,"Polyline bam sat vach ben phai",Phi,closed
+37,c07,f04,25,road_curb,OK,ok,"Ve dung chan bo via ben trai",Phi,closed
+38,c07,f14,25,road_curb,OK,ok,"Khong nhay vi tri giua cac keyframe",Phi,closed
+39,c07,f09,26,road_curb,OK,ok,"Ve dung chan bo via ben phai",Phi,closed
+40,c07,f19,26,road_curb,OK,ok,"Ket thuc dung frame 19, khong gap",Phi,closed
+41,c09,f01,17,drivable,OK,ok,"Mat duong cung chieu gioi han dung vach giua",Hieu,closed
+42,c09,f11,17,drivable,OK,ok,"Khong gom via he va dai phan cach",Hieu,closed
+43,c09,f04,13,lane,OK,ok,"Ve dung tam vach son trang",Hieu,closed
+44,c09,f16,13,lane,OK,ok,"Thuoc tinh type va color day du",Hieu,closed
+45,c09,f07,14,lane,OK,ok,"Polyline muot, khong jitter",Hieu,closed
+46,c09,f18,14,lane,OK,ok,"Giu dung ID xuyen suot clip",Hieu,closed
+47,c09,f05,15,road_curb,OK,ok,"Dai phan cach soc do trang ve dung chan",Hieu,closed
+48,c09,f15,15,road_curb,QCL-01,nhe,"Diem cuoi xa hoi ngan ~5px so voi tam nhin",Hieu,fixed
+49,c09,f09,16,road_curb,OK,ok,"Chan via he ben phai bam sat mat duong",Hieu,closed
+50,c09,f13,18,traffic_sign,OK,ok,"Khung om sat mat bien, nhom group chinh xac",Hieu,closed
+51,c10,f02,0,drivable,OK,ok,"Khong keo drivable sang nhanh duong ngang",Binh,closed
+52,c10,f05,1,road_curb,OK,ok,"Dai phan cach soc do trang ben trai dung chan",Binh,closed
+53,c10,f12,2,road_curb,OK,ok,"Bo qua coc giao thong ben phai dung EC-03",Binh,closed
+54,c10,f04,3,lane,OK,ok,"Khong nham mui ten mat duong thanh lane",Binh,closed
+55,c10,f14,5,lane,OK,ok,"Thuoc tinh lane day du, khong chua_ro",Binh,closed
+56,c10,f06,7,traffic_sign,OK,ok,"Bo qua hoa sen trang tri, gan bien ten duong chi_dan",Binh,closed
+57,c10,f16,9,traffic_sign,OK,ok,"Khung om mat bien, canh ngan >=10px",Binh,closed
+58,c10,f08,12,traffic_light,OK,ok,"Khong gom bang dem nguoc so do vao khung den",Binh,closed
+59,c10,f15,14,traffic_light,QCL-02,nhe,"Khung den hoi lech ~2px o frame chuyen dong nhanh",Binh,fixed
+60,c10,f18,15,traffic_light,OK,ok,"Mau den dung thuc te, khong flicker",Binh,closed
